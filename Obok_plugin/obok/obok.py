@@ -712,7 +712,9 @@ def decrypt_book(book, lib):
     print("Converting {0}".format(book.title))
     zin = zipfile.ZipFile(book.filename, "r")
     # make filename out of Unicode alphanumeric and whitespace equivalents from title
-    outname = "{0}.epub".format(re.sub('[^\s\w]', '_', book.title, 0, re.UNICODE))
+    title = re.sub('[^\s\w]', '_', book.title, 0, re.UNICODE)
+    author = re.sub('[^\s\w]', '_', book.author, 0, re.UNICODE)
+    outname = "{0} - {1}.epub".format(title, author)
     if (book.type == 'drm-free'):
         print("DRM-free book, conversion is not needed")
         shutil.copyfile(book.filename, outname)
